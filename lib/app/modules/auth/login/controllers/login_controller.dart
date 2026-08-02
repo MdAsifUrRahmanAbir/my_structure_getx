@@ -6,8 +6,8 @@ import '../../../../routes/app_pages.dart';
 
 class LoginController extends GetxController {
   final formKey = GlobalKey<FormState>();
-  final emailCtrl = TextEditingController();
-  final passwordCtrl = TextEditingController();
+  final emailCtrl = TextEditingController(text: "user@taratech.ltd");
+  final passwordCtrl = TextEditingController(text: '123456');
 
   final isPasswordVisible = false.obs;
   final isLoading = false.obs;

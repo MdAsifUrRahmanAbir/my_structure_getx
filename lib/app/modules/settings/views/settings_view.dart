@@ -214,28 +214,31 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(
-        icon,
-        color: iconColor ?? AppColors.primary,
-        size: AppSizes.iconSmall,
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: AppSizes.fontMedium,
-          fontWeight: FontWeight.w500,
-          color:
-              titleColor ??
-              (isDark ? AppColors.textLight : AppColors.textPrimary),
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: iconColor ?? AppColors.primary,
+          size: AppSizes.iconSmall,
         ),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: AppSizes.fontMedium,
+            fontWeight: FontWeight.w500,
+            color:
+                titleColor ??
+                (isDark ? AppColors.textLight : AppColors.textPrimary),
+          ),
+        ),
+        trailing:
+            trailing ??
+            (showChevron
+                ? const Icon(Icons.chevron_right_rounded, color: AppColors.grey)
+                : null),
+        onTap: onTap,
       ),
-      trailing:
-          trailing ??
-          (showChevron
-              ? const Icon(Icons.chevron_right_rounded, color: AppColors.grey)
-              : null),
-      onTap: onTap,
     );
   }
 }

@@ -252,18 +252,21 @@ class _ProfileTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return ListTile(
-      leading: Icon(icon, color: AppColors.primary, size: AppSizes.iconSmall),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: AppSizes.fontMedium,
-          fontWeight: FontWeight.w500,
-          color: isDark ? AppColors.textLight : AppColors.textPrimary,
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        leading: Icon(icon, color: AppColors.primary, size: AppSizes.iconSmall),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: AppSizes.fontMedium,
+            fontWeight: FontWeight.w500,
+            color: isDark ? AppColors.textLight : AppColors.textPrimary,
+          ),
         ),
+        trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.grey),
+        onTap: onTap,
       ),
-      trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.grey),
-      onTap: onTap,
     );
   }
 }
